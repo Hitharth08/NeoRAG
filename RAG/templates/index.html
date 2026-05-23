@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NeoRAG • AI Document Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Animated Background -->
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<div class="app-container fade-in">
+
+    <!-- Header -->
+    <header class="app-header">
+    <h1 class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Neo<span>RAG</span></span>
+    </h1>
+    <p class="subtitle">Futuristic AI • Ask Your Documents. Instantly.</p>
+</header>
+
+
+<!-- Upload Form -->
+<form method="POST"
+      enctype="multipart/form-data"
+      class="glass-card slide-up">
+
+    <label class="upload-box">
+
+        <input type="file"
+               name="file"
+               multiple
+               accept=".pdf,.txt,.docx,.pptx,.csv,.xlsx,.md,.json"
+               required
+               onchange="this.form.submit()">
+
+        <span>📂 Upload Multi-Format Knowledge Base</span>
+
+    </label>
+</form>
+
+{% if uploaded_files %}
+<div class="file-chip-wrapper">
+    <div class="uploaded-docs">
+
+        <h3>📚 Active Knowledge Base</h3>
+
+        {% for file in uploaded_files %}
+        <div class="file-chip pop-in">
+            📄 {{ file }}
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+{% endif %}
+
+
+<!-- Question Form -->
+<form method="POST" class="glass-card slide-up" onsubmit="showLoader()">
+    <textarea name="question"
+              placeholder="Ask something about the uploaded document..."
+              required></textarea>
+
+    <button type="submit" class="ask-btn">
+        🚀 Ask AI
+    </button>
+</form>
+
+
+    <!-- Answer -->
+    {% if answer %}
+    <section class="answer-card glow-green pop-in">
+        <h3>🤖 AI Response</h3>
+        <p>{{ answer }}</p>
+    </section>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span>Powered by Phi-2 • Ollama • RAG</span>
+    </footer>
+
+</div>
+
+<div class="pdf-hint">
+    ⚠ Recommended: Upload PDFs under <b>10 MB</b> or below <b>50 pages</b> for best performance.
+</div>
+
+
+<script>
+function showLoader() {
+    document.getElementById("loader").classList.remove("hidden");
+}
+</script>
+
+
+</body>
+</html>

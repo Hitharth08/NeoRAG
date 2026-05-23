@@ -1,0 +1,403 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #05080f;
+    color: #e5f6ff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+   ANIMATED BACKGROUND
+========================= */
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -2;
+    animation: gridMove 30s linear infinite;
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 600px 600px; }
+}
+
+.bg-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(56,189,248,0.25), transparent 70%);
+    top: 10%;
+    left: 60%;
+    filter: blur(80px);
+    z-index: -1;
+    animation: glowFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes glowFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(40px); }
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+.app-container {
+    width: 60%;
+    margin: auto;
+    padding: 60px 0;
+}
+
+/* =========================
+   HEADER
+========================= */
+.app-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.app-header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    color: #38bdf8;
+    text-shadow: 0 0 20px rgba(56,189,248,0.6);
+}
+
+.app-header p {
+    color: #9ddcff;
+    margin-top: 10px;
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+.glass-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(56,189,248,0.25);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 0 40px rgba(56,189,248,0.15);
+}
+
+/* =========================
+   UPLOAD
+========================= */
+.upload-box {
+    display: block;
+    border: 2px dashed #38bdf8;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #38bdf8;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    background: rgba(56,189,248,0.1);
+}
+
+.upload-box input {
+    display: none;
+}
+
+/* =========================
+   TEXTAREA
+========================= */
+textarea {
+    width: 100%;
+    height: 120px;
+    background: #020617;
+    color: #e5f6ff;
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 12px;
+    padding: 15px;
+    resize: none;
+    outline: none;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 20px rgba(56,189,248,0.4);
+}
+
+/* =========================
+   BUTTON
+========================= */
+.ask-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #38bdf8, #22d3ee);
+    color: #020617;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.ask-btn:hover {
+    box-shadow: 0 0 25px rgba(56,189,248,0.8);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   ANSWER CARD
+========================= */
+.answer-card {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 16px;
+    background: rgba(2, 6, 23, 0.85);
+    border-left: 5px solid #22c55e;
+}
+
+.answer-card h3 {
+    color: #22c55e;
+    margin-bottom: 10px;
+}
+
+.answer-card p {
+    line-height: 1.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    text-align: center;
+    margin-top: 50px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+.fade-in {
+    animation: fadeIn 1.2s ease forwards;
+}
+
+.slide-up {
+    animation: slideUp 1s ease forwards;
+}
+
+.pop-in {
+    animation: popIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+    .app-container {
+        width: 90%;
+    }
+}
+
+
+
+/* =========================
+   AI THINKING LOADER
+========================= */
+
+.loader {
+    margin-top: 30px;
+    text-align: center;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.loader p {
+    margin-top: 15px;
+    color: #38bdf8;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* AI core animation */
+.ai-core {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid rgba(56,189,248,0.2);
+    border-top: 3px solid #38bdf8;
+    box-shadow: 0 0 30px rgba(56,189,248,0.8);
+    margin: auto;
+    animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* =========================
+   UPLOADED FILE DISPLAY
+========================= */
+
+.file-chip {
+    margin-top: 15px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.6);
+    color: #22c55e;
+    font-size: 0.9rem;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+}
+
+.file-chip span {
+    font-weight: bold;
+}
+
+/* =========================
+   CENTER UPLOADED FILE CHIP
+========================= */
+
+.file-chip-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+
+/* =========================
+   PDF SIZE RECOMMENDATION
+========================= */
+
+.pdf-hint {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #9ddcff;
+    opacity: 0.85;
+    letter-spacing: 0.3px;
+    animation: fadeIn 1s ease forwards;
+}
+
+.pdf-hint b {
+    color: #38bdf8;
+}
+
+
+/* =========================
+   FUTURISTIC LOGO STYLE
+========================= */
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+/* Lightning icon */
+.logo-icon {
+    font-size: 2.8rem;
+    color: #38bdf8;
+    text-shadow:
+        0 0 10px rgba(56,189,248,0.8),
+        0 0 25px rgba(56,189,248,0.6);
+    animation: pulseIcon 2.5s ease-in-out infinite;
+}
+
+/* Logo text */
+.logo-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 600;
+    color: #e5f6ff;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 15px rgba(56,189,248,0.6),
+        0 0 30px rgba(56,189,248,0.3);
+}
+
+/* Highlight RAG */
+.logo-text span {
+    color: #22d3ee;
+    text-shadow:
+        0 0 15px rgba(34,211,238,0.9),
+        0 0 30px rgba(34,211,238,0.6);
+}
+
+/* Subtitle */
+.subtitle {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: #9ddcff;
+    letter-spacing: 0.6px;
+    opacity: 0.9;
+}
+
+/* Animations */
+@keyframes pulseIcon {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+.uploaded-docs {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.uploaded-docs h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.file-chip-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.file-chip {
+    margin: 8px auto;
+    width: fit-content;
+}

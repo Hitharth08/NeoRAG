@@ -1,0 +1,15 @@
+SAMPLE DATA 
+
+AKASH
+
+DEPARTMENT
+Cloud Engineering
+
+PROBLEM OBSERVED
+Azure storage costs unexpectedly increased
+
+SOLUTION USED
+Added lifecycle policies
+
+LESSON LEARNED
+Cloud cost monitoring is important
